@@ -4,8 +4,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "esbuild app/javascript/react/index.jsx --bundle --sourcemap --minify --format=esm --outfile=app/assets/builds/react.js --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
-    "watch": "npm run build -- --watch=forever"
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "esbuild app/javascript/react/index.jsx --bundle --sourcemap --minify --format=esm --outfile=app/assets/builds/react.js --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
+    "build:server": "esbuild app/javascript/react/server-entry.jsx --bundle --platform=node --format=cjs --outfile=app/assets/builds/react-server.cjs --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
+    "watch": "npm run build:client -- --watch=forever & npm run build:server -- --watch=forever & wait"
   },
   "dependencies": {
     "react": "^19.2.1",

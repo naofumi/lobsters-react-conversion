@@ -24,6 +24,7 @@ Start with a single Cursor agent. Add parallel agents only after the first parti
 
 ## Status
 
-- JavaScript build step added: jsbundling-rails with esbuild compiles `app/javascript/react` into `app/assets/builds/react.js`. Importmap still serves `application.js` and `user.js`. No view conversions started.
+- JavaScript build step added: jsbundling-rails with esbuild compiles `app/javascript/react` into `app/assets/builds/react.js` and the server renderer into `app/assets/builds/react-server.cjs`. Importmap still serves `application.js` and `user.js`.
+- `app/views/stories/_listdetail.html.erb` renders each story row through the `StoryListDetail` React component. Rails server-renders the row, and `react.js` hydrates it. Nested partials (`tags`, `hide`, `save`, `caches`) are still ERB; this component emits their markup from the same data.
 - [x] Add a JavaScript build step
-- [ ] Convert `app/views/stories/_listdetail.html.erb`
+- [x] Convert `app/views/stories/_listdetail.html.erb`
