@@ -1,8 +1,8 @@
 require "json"
 require "open3"
 
-# Renders StoryListDetail on the server. Feature specs read response HTML
-# without executing JavaScript, so the row has to be in the document already.
+# Renders a React page on the server. Feature specs read response HTML
+# without executing JavaScript, so the list has to be in the document already.
 # One Node process stays up and accepts one JSON object per line.
 class ReactRenderer
   BUNDLE = Rails.root.join("app/assets/builds/react-server.cjs")
@@ -10,8 +10,8 @@ class ReactRenderer
   class Error < StandardError
   end
 
-  def self.render_story_list_detail(props)
-    shared.render(props)
+  def self.render_component(component, props)
+    shared.render(component, props)
   end
 
   def self.shared
@@ -26,8 +26,8 @@ class ReactRenderer
     at_exit { @shared&.stop }
   end
 
-  def render(props)
-    payload = JSON.generate(props)
+  def render(component, props)
+    payload = JSON.generate({component: component, props: props})
     mutex.synchronize do
       ensure_process
       line = write_and_read(payload)

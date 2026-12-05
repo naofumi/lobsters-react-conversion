@@ -1,6 +1,6 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { Proof } from "./Proof";
-import { StoryListDetail } from "./StoryListDetail";
+import { StoryListPage } from "./StoryList";
 
 function mountReactProof() {
   const el = document.getElementById("react-proof");
@@ -8,19 +8,17 @@ function mountReactProof() {
   createRoot(el).render(<Proof />);
 }
 
-function mountStoryListDetails() {
-  for (const script of document.querySelectorAll("script.story-list-detail-props")) {
-    if (script.dataset.hydrated) continue;
-    const el = script.previousElementSibling;
-    if (!el) continue;
-    const props = JSON.parse(script.textContent);
-    hydrateRoot(el, <StoryListDetail {...props} />);
-    script.dataset.hydrated = "true";
-  }
+function mountStoryList() {
+  const script = document.getElementById("story-list-payload");
+  if (!script || script.dataset.hydrated) return;
+  const props = JSON.parse(script.textContent);
+  const page = document.getElementById("story-list-page");
+  if (page) hydrateRoot(page, <StoryListPage {...props} />);
+  script.dataset.hydrated = "true";
 }
 
 function mountReact() {
-  mountStoryListDetails();
+  mountStoryList();
   mountReactProof();
 }
 
