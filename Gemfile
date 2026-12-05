@@ -16,6 +16,7 @@ gem "mission_control-jobs"
 # rails
 gem "activerecord-typedstore"
 gem "importmap-rails", "~> 2.0"
+gem "jsbundling-rails", "~> 1.3"
 gem "propshaft"
 gem "sentry-rails"
 gem "typeid"

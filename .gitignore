@@ -26,6 +26,9 @@ public/assets
 public/application.js
 public/application.css
 public/system-system.css
+public/react.js
+/app/assets/builds/*
+!/app/assets/builds/.keep
 
 # cache
 public/avatars

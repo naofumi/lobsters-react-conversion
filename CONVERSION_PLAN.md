@@ -24,6 +24,6 @@ Start with a single Cursor agent. Add parallel agents only after the first parti
 
 ## Status
 
-- Planning only. No conversions started.
-- [ ] Add a JavaScript build step
+- JavaScript build step added: jsbundling-rails with esbuild compiles `app/javascript/react` into `app/assets/builds/react.js`. Importmap still serves `application.js` and `user.js`. No view conversions started.
+- [x] Add a JavaScript build step
 - [ ] Convert `app/views/stories/_listdetail.html.erb`

@@ -31,10 +31,12 @@
     <%= stylesheet_link_tag "/system-system.css" %>
     <%# not importmap_tags: https://lobste.rs/c/ir3nou %>
     <%= javascript_include_tag "/application.js", type: "module" %>
+    <%= javascript_include_tag "/react.js", type: "module", nonce: true %>
   <% else %>
     <%= stylesheet_link_tag "application" %>
     <%= stylesheet_link_tag (@user&.prefers_color_scheme || "system") + "-" + (@user&.prefers_contrast || "system") %>
     <%= javascript_importmap_tags "user" %>
+    <%= javascript_include_tag "react", type: "module", nonce: true %>
   <% end %>
   <% if @user %>
     <%= stylesheet_link_tag "tom-select", "data-turbo-track": "reload" %>
@@ -168,5 +170,6 @@
   </footer>
 
   <span id="iab-pcm-sdk"></span><span id="iab-autofill-sdk"></span>
+  <div id="react-proof" hidden></div>
 </body>
 </html>

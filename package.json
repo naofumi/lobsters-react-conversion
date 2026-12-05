@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild app/javascript/react/index.jsx --bundle --sourcemap --minify --format=esm --outfile=app/assets/builds/react.js --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\"",
+    "watch": "npm run build -- --watch=forever"
+  },
+  "dependencies": {
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

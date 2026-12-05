@@ -45,6 +45,14 @@ jobs:
       - name: Load database schema
         run: ./bin/rails db:schema:load db:migrate
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build JavaScript
+        run: npm ci && npm run build
+
       - name: Run tests
         run: bundle exec rspec
 

@@ -7,7 +7,13 @@ RUN apt-get update -qq && apt-get install -y \
   libjemalloc2 \
   libvips \
   clang \
-  vim
+  vim \
+  curl \
+  xz-utils
+
+# Node runs the esbuild bundle in package.json. The Ruby base image does not ship it.
+RUN curl -fsSL https://nodejs.org/dist/v22.23.5/node-v22.23.5-linux-x64.tar.xz \
+  | tar -xJ -C /usr/local --strip-components=1
 
 # Set working directory
 WORKDIR /lobsters

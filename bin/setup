@@ -17,6 +17,12 @@ FileUtils.chdir APP_ROOT do
   system! "gem install bundler --conservative"
   system("bundle check") || system!("bundle install")
 
+  if File.exist?("package.json") && system("command -v npm > /dev/null")
+    puts "\n== Installing JavaScript dependencies =="
+    system! "npm ci"
+    system! "npm run build"
+  end
+
   puts "\n== Removing any old logs and tempfiles =="
   system! "rails log:clear tmp:clear"
 
