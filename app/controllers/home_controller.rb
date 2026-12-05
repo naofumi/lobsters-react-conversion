@@ -19,7 +19,7 @@ class HomeController < ApplicationController
 
     respond_to do |format|
       format.html { render action: :index }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -72,7 +72,7 @@ class HomeController < ApplicationController
           render plain: content, layout: false
         end
       }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -111,7 +111,7 @@ class HomeController < ApplicationController
 
         render action: "stories", layout: false
       }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -128,7 +128,7 @@ class HomeController < ApplicationController
       format.rss {
         render action: "stories", layout: false
       }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -168,7 +168,7 @@ class HomeController < ApplicationController
         end
         render action: "stories", layout: false
       }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -193,7 +193,7 @@ class HomeController < ApplicationController
     respond_to do |format|
       format.html { render action: "index" }
       format.rss { render action: "stories", layout: false }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -219,7 +219,7 @@ class HomeController < ApplicationController
     respond_to do |format|
       format.html { render action: "index" }
       format.rss { render action: "stories", layout: false }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -245,7 +245,7 @@ class HomeController < ApplicationController
     respond_to do |format|
       format.html { render action: "index" }
       format.rss { render action: "stories", layout: false }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -267,7 +267,7 @@ class HomeController < ApplicationController
     respond_to do |format|
       format.html { render action: "index" }
       format.rss { render action: "stories", layout: false }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -289,7 +289,7 @@ class HomeController < ApplicationController
     respond_to do |format|
       format.html { render action: "index" }
       format.rss { render action: "stories", layout: false }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 
@@ -344,7 +344,7 @@ class HomeController < ApplicationController
 
         render action: "stories", layout: false
       }
-      format.json { render json: @stories }
+      format.json { render action: "index" }
     end
   end
 

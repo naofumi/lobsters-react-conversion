@@ -27,8 +27,10 @@ RSpec.configure do |config|
 
   config.before(:suite) do
     react_bundle = Rails.root.join("app/assets/builds/react.js")
-    unless react_bundle.exist?
-      raise "Missing #{react_bundle}. Run `npm ci && npm run build` before the test suite."
+    react_server = Rails.root.join("app/assets/builds/react-server.cjs")
+    missing = [react_bundle, react_server].reject(&:exist?)
+    if missing.any?
+      raise "Missing #{missing.join(", ")}. Run `npm ci && npm run build` before the test suite."
     end
 
     DatabaseCleaner.strategy = :transaction
