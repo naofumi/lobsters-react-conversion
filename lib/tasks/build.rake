@@ -38,6 +38,8 @@ task :build do
       "bundle", "exec", "database_consistency", "--config", ".database_consistency.ignore.yml"),
     background_step.call("Ruby version check of app and Dockerfile", "script/check_dockerfile_ruby_version.sh")
   ]
+  step.call("javascript install", "npm", "ci")
+  step.call("javascript build", "npm", "run", "build")
   step.call("tests (RSpec)", ci_test_env, "bundle", "exec", "turbo_tests")
   background.each(&:call)
 

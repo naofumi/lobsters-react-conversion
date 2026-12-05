@@ -26,6 +26,11 @@ RSpec.configure do |config|
   config.use_transactional_fixtures = true
 
   config.before(:suite) do
+    react_bundle = Rails.root.join("app/assets/builds/react.js")
+    unless react_bundle.exist?
+      raise "Missing #{react_bundle}. Run `npm ci && npm run build` before the test suite."
+    end
+
     DatabaseCleaner.strategy = :transaction
     DatabaseCleaner.clean_with :truncation
 
